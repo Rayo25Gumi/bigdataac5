@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Paises</title>
+</head>
+<body>
+
+    <form method="POST">
+        <label>Pon el nombre del pais en ingles:</label><br>
+        <input type="text" name="country" required>
+        <button type="submit">Buscar</button>
+    </form>
+
+    {% if result %}
+        <div class="result">
+            <a>Resultado:</a><br><br>
+            {% for key, value in result.items() %}
+                <a>{{ key }}:</a> {{ value }} <br>
+            {% endfor %}
+        </div> 
+
+    {% elif error %}
+        <div class="result">
+            {{ error }}
+        </div>
+    {% endif %}
+
+</body>
+</html>
